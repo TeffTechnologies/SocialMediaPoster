@@ -25,4 +25,11 @@
     </None>
   </ItemGroup>
 
+	<ItemGroup>
+		<None Include="..\.env">
+			<Link>.env</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
 </Project>

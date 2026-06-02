@@ -20,8 +20,8 @@ public class XPlatformService : ISocialMediaService
     private string _refreshToken = string.Empty;
 
     // Real API credentials (You obtain these from the X Developer Portal)
-    private const string ClientId = "";
-    private const string ClientSecret = "";
+    private static readonly string ClientId = Environment.GetEnvironmentVariable("X_CLIENT_ID");
+    private static readonly string ClientSecret = Environment.GetEnvironmentVariable("X_CLIENT_SECRET");
     private const string RedirectUri = "http://127.0.0.1:5001/";
 
     // Path to securely save encrypted tokens in Windows AppData
