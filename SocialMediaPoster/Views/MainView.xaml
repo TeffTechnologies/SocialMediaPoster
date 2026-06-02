@@ -1,0 +1,40 @@
+﻿<UserControl x:Class="SocialMediaPoster.Views.MainView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="400" Background="#F4F6F9">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Enterprise Content Engine (.NET 10)" FontSize="20" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,15"/>
+
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ComboBox ItemsSource="{Binding AvailablePlatforms}" SelectedItem="{Binding SelectedPlatform}" DisplayMemberPath="DisplayName" Padding="8" VerticalContentAlignment="Center"/>
+            <Button Grid.Column="1" Content="Authenticate via Browser" Command="{Binding ConnectPlatformCommand}" Margin="10,0,0,0" Padding="12,8" Background="#2ECC71" Foreground="White" FontWeight="Bold"/>
+        </Grid>
+
+        <TextBox Grid.Row="2" Text="{Binding PostText, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Padding="12" FontSize="14" Background="White" BorderBrush="#BDC3C7" BorderThickness="1" Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="3" Margin="0,0,0,15">
+            <TextBlock Text="Target Distribution Window:" FontWeight="SemiBold" Foreground="#34495E" Margin="0,0,0,5"/>
+            <DatePicker SelectedDate="{Binding SelectedDate}" Padding="6"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4">
+            <TextBlock Text="{Binding StatusMessage}" Foreground="#7F8C8D" Margin="0,0,0,10" FontStyle="Italic"/>
+            <Button Content="Queue &amp; Schedule Broadcast" Command="{Binding SchedulePostCommand}" Padding="12" Background="#3498DB" Foreground="White" FontSize="15" FontWeight="Bold"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
